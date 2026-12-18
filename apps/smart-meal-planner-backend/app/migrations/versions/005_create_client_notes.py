@@ -47,8 +47,8 @@ def upgrade():
                     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                     created_by INTEGER REFERENCES user_profiles(id),
-                    updated_by INTEGER REFERENCES user_profiles(id),
-                    
+                    updated_by INTEGER REFERENCES user_profiles(id)
+
                     -- Note: Organization-client relationship validation handled in application logic
                 )
             """)

@@ -7,6 +7,7 @@ Description: Add branding_settings JSONB field to organization_settings table fo
 
 import os
 import sys
+import json
 import logging
 
 # Add the app directory to the Python path
@@ -66,7 +67,7 @@ def upgrade():
                 UPDATE organization_settings 
                 SET branding_settings = %s
                 WHERE branding_settings = '{}'::jsonb OR branding_settings IS NULL
-            """, [default_branding])
+            """, [json.dumps(default_branding)])
             
             # Create index for efficient branding queries
             cur.execute("""

@@ -7,6 +7,7 @@ Description: Add other_proteins JSONB field to user_profiles table for custom pr
 
 import os
 import sys
+import json
 import logging
 
 # Add the app directory to the Python path
@@ -42,7 +43,7 @@ def upgrade():
                 UPDATE user_profiles 
                 SET other_proteins = %s
                 WHERE other_proteins = '{}'::jsonb OR other_proteins IS NULL
-            """, [default_other_proteins])
+            """, [json.dumps(default_other_proteins)])
             
             # Update preferred_proteins to include "other" options for existing users
             cur.execute("""

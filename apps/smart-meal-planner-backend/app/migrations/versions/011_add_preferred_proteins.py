@@ -7,6 +7,7 @@ Description: Add preferred_proteins JSONB field to user_profiles table for prote
 
 import os
 import sys
+import json
 import logging
 
 # Add the app directory to the Python path
@@ -70,7 +71,7 @@ def upgrade():
                 UPDATE user_profiles 
                 SET preferred_proteins = %s
                 WHERE preferred_proteins = '{}'::jsonb OR preferred_proteins IS NULL
-            """, [default_proteins])
+            """, [json.dumps(default_proteins)])
             
             # Create index for efficient protein preference queries
             cur.execute("""

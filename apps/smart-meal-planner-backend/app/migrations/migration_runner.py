@@ -11,6 +11,7 @@ import os
 import sys
 import logging
 import importlib
+import inspect
 from typing import List, Dict, Any, Optional
 from datetime import datetime
 from psycopg2.extras import RealDictCursor
@@ -136,8 +137,17 @@ class MigrationRunner:
             if not hasattr(migration_module, 'upgrade'):
                 raise Exception(f"Migration {migration_name} missing 'upgrade' function")
             
-            # Run the upgrade function
-            migration_module.upgrade()
+            # Run the upgrade function. Some migrations take a connection
+            # (e.g. 014: upgrade(conn)); give them one and commit/close it here.
+            if inspect.signature(migration_module.upgrade).parameters:
+                conn = get_db_connection()
+                try:
+                    migration_module.upgrade(conn)
+                    conn.commit()
+                finally:
+                    conn.close()
+            else:
+                migration_module.upgrade()
             
             # Calculate execution time
             execution_time = (datetime.now() - start_time).total_seconds()
