@@ -14,13 +14,13 @@
 #                            neither → you are prompted (input hidden)
 #   KEEP_EMAIL               the account to keep intact (prompted if unset)
 #
-# Per-app settings come from clone.env next to this script.
+# Per-app settings come from clone.conf next to this script.
 
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=/dev/null
-source "$HERE/clone.env"          # APP_NAME, TARGET_DB, SCRUB_FILE
+source "$HERE/clone.conf"          # APP_NAME, TARGET_DB, SCRUB_FILE
 STAGING_DB="${TARGET_DB}_staging"
 ASSUME_YES=0
 [[ "${1:-}" == "--yes" ]] && ASSUME_YES=1
